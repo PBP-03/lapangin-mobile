@@ -13,7 +13,9 @@ class AdminMitraListPage extends StatefulWidget {
 }
 
 class _AdminMitraListPageState extends State<AdminMitraListPage> {
-  List<MitraModel>? _mitraList;
+  List<MitraModel> _allMitra = [];
+  List<MitraModel> _filteredMitra = [];
+
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -37,7 +39,8 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
       final mitras = await adminMitraService.getAllMitra();
 
       setState(() {
-        _mitraList = mitras;
+        _allMitra = mitras;
+        _filteredMitra = mitras;
         _isLoading = false;
       });
     } catch (e) {
@@ -46,6 +49,20 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
         _isLoading = false;
       });
     }
+  }
+
+  void _filterMitra(String query) {
+    final keyword = query.trim().toLowerCase();
+
+    setState(() {
+      if (keyword.isEmpty) {
+        _filteredMitra = _allMitra;
+      } else {
+        _filteredMitra = _allMitra.where((mitra) {
+          return mitra.nama.toLowerCase().contains(keyword);
+        }).toList();
+      }
+    });
   }
 
   Future<void> _approveMitra(String mitraId) async {
@@ -145,7 +162,6 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
         return Colors.green;
       case 'rejected':
         return Colors.red;
-      case 'pending':
       default:
         return Colors.orange;
     }
@@ -157,7 +173,6 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
         return 'Disetujui';
       case 'rejected':
         return 'Ditolak';
-      case 'pending':
       default:
         return 'Pending';
     }
@@ -335,7 +350,7 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
                 ],
               ),
             );
-          } else if (_mitraList == null || _mitraList!.isEmpty) {
+          } else if (_filteredMitra.isEmpty) {
             content = Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -510,14 +525,14 @@ class _AdminMitraListPageState extends State<AdminMitraListPage> {
                             ListView.separated(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: _mitraList!.length,
+                              itemCount: _filteredMitra.length,
                               separatorBuilder: (context, index) => Divider(
                                 height: 1,
                                 color: Colors.grey.shade200,
                               ),
                               itemBuilder: (context, index) {
                                 return _buildMitraRow(
-                                  _mitraList![index],
+                                  _filteredMitra[index],
                                   index + 1,
                                 );
                               },
