@@ -113,6 +113,8 @@ class _VenueFormPageState extends State<VenueFormPage> {
       // Collect image URLs - send as list directly
       final imageUrls = _imageUrls.where((url) => url.isNotEmpty).toList();
 
+
+
       final data = {
         'name': _nameController.text.trim(),
         'address': _addressController.text.trim(),
@@ -355,6 +357,15 @@ class _VenueFormPageState extends State<VenueFormPage> {
                         ),
                       ),
                       keyboardType: TextInputType.phone,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Tidak boleh kosong";
+                        }
+                        if (value.length <= 10) {
+                          return "Harus lebih dari 10 digit";
+                        }
+                        return null; 
+                      },
                     ),
                   ],
                 ),
