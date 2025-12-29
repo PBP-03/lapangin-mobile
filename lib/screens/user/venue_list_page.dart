@@ -19,7 +19,7 @@ class _VenueListPageState extends State<VenueListPage> {
   bool isLoading = true;
   String errorMessage = '';
 
-  bool _hasFetchedVenues = false;
+  bool _hasFetchedVenues = false; 
 
   // Search and filter
   final TextEditingController _searchController = TextEditingController();

@@ -1946,7 +1946,7 @@ class _VenueDetailPageState extends State<VenueDetailPage> {
                           ).colorScheme.primary,
                           child: Text(
                             review.user.isNotEmpty
-                                ? review.user[0].toUpperCase()
+                                ? review.user.toUpperCase().substring(0, 2)
                                 : '?',
                             style: const TextStyle(
                               color: Colors.white,

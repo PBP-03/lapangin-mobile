@@ -73,8 +73,7 @@ class Venue {
   final String? closingTime;
   final List<Facility> facilities;
   final List<SportsCategory> sportsCategories;
-  final List<dynamic>
-  courts; // Store courts as dynamic to avoid circular dependency
+  final List<dynamic> courts; // Store courts as dynamic to avoid circular dependency
 
   Venue({
     required this.id,
